@@ -1,0 +1,87 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+header {
+  background-color: rgb(159, 70, 70);
+  display: flex;
+  align-items: center;
+}
+.navbar {
+  margin-left: 300px;
+}
+.list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0px;
+  gap: 40px;
+  justify-content: flex-end;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+a:hover {
+  color: #e31f25;
+  text-decoration: underline;
+}
+.cell {
+  margin-left: 150px;
+}
+.icon {
+  padding-left: 150px;
+}
+.shopping-cart {
+  display: flex;
+  align-items: center;
+}
+.art-number {
+  padding-left: 30px;
+  padding-right: 10px;
+}
+
+/* Section hero corrigée - Image pleine page */
+.main {
+  height: 100vh; /* Prend toute la hauteur de l'écran */
+  position: relative;
+  overflow: hidden;
+}
+
+.content-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.text-section {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%; /* Prend la moitié gauche */
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.5); /* Fond semi-transparent pour le texte */
+  z-index: 2;
+}
+
+.image-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Couvre tout l'espace sans déformer */
+  object-position: center; /* Centre l'image */
+}

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcadia</title>
+
+  <style>
+    
+    @font-face {
+      font-family: 'Exhotic';
+      src: url('fonts/exhotic-personal-use.regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exhotic', sans-serif;
+      background-color: black;
+      /* scrollbar-color: #000000; */
+    }
+
+    header {
+      background-color: #e31f25;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 90px;
+    }
+
+    .navbar {
+      margin-left: 300px;
+    }
+
+    .list {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #ffbfb2;
+      text-decoration: underline;
+    }
+
+    .cell {
+      margin-left: 150px;
+    }
+
+    .icon {
+      padding-left: 150px;
+      cursor: pointer;
+    }
+
+    .shopping-cart {
+      display: flex;
+      align-items: center;
+    }
+
+    .art-number {
+      padding-left: 30px;
+      padding-right: 10px;
+    }
+
+    .main {
+      background-color: black;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .content-container {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .text-section {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      background-color: black;
+    }
+
+    .text-section h1 {
+      font-family: 'Exhotic', sans-serif; 
+      font-size: 60px;
+    }
+
+    .image-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+    }
+
+    .hero {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    button {
+      font-family: 'Exhotic', sans-serif; 
+      margin-top: 20px;
+      padding: 10px 12px;
+      background-color: #e31f25;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      max-width: 300px;
+    }
+
+    .red-text{
+      color: #e31f25;
+    }
+
+    .about-us {
+      display: flex;
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      background-color: black;
+      height: 30vh;
+      padding: 20px;
+      text-align: center;
+      padding-top: 10vh;
+      margin-bottom: 20vh;
+    }
+
+    .about-us h1 {
+      font-size: 40px;
+      color: white;
+      margin-bottom: 20px; 
+    }
+
+    .about-us p {
+      color: white; 
+      max-width: 600px;
+      line-height: 3.5;
+    }
+
+    .store {
+      display: flex;
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      background-color: black;
+      padding: 80px 20px 40px 20px;
+      text-align: center; 
+    }
+
+    .store h1 {
+      font-size: 40px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .store p {
+      color: white; 
+      max-width: 600px;
+      line-height: 2.5;
+      margin-bottom: 40px;
+    }
+
+    /* Styles pour les cards de jeux */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 80px 20px;
+      background-color: black;
+    }
+
+    .game-card {
+      background-color: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(227, 31, 37, 0.3);
+      border-color: #e31f25;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .card-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: linear-gradient(transparent, rgba(26, 26, 26, 0.8));
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .game-title {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      line-height: 1.3;
+      font-family: 'Exhotic', sans-serif;
+    }
+
+    .game-genre {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .game-price {
+      color: #e31f25;
+      font-size: 24px;
+      font-weight: bold;
+      font-family: 'Exhotic', sans-serif;
+    }
+
+    .add-to-cart {
+      background-color: #e31f25;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+      font-family: 'Exhotic', sans-serif;
+      margin-top: 0;
+      max-width: none;
+    }
+
+    .add-to-cart:hover {
+      background-color: #c41e24;
+    }
+
+    /* Images de démonstration avec des dégradés colorés */
+    .card-1 { background-image:url('images/cyberpunk.jpg'); }
+    .card-2 { background-image:url('images/witcher3.jpg'); }
+    .card-3 { background-image: url('images/FC25.webp'); }
+    .card-4 { background-image: url('images/minecraft.jpg');; }
+    .card-5 { background-image: url('images/cod-mw3.jpg');; }
+    .card-6 { background-image: url('images/hollow-knight.jpg');; }
+    .card-7 { background-image: url('images/gtav.jpg');; }
+    .card-8 { background-image: url('images/among-us.jpg');; }
+    .card-9 { background-image: url('images/rdr2.jpg');; }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 10px;
+      }
+      
+      .card-image {
+        height: 180px;
+      }
+      
+      .game-title {
+        font-size: 18px;
+      }
+
+      .navbar {
+        margin-left: 50px;
+      }
+
+      .cell {
+        margin-left: 50px;
+      }
+
+      .icon {
+        padding-left: 50px;
+      }
+    }
+    .modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #1a1a1a;
+  margin: 5% auto;
+  padding: 0;
+  border: 2px solid #e31f25;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 600px;
+  color: white;
+  font-family: 'Exhotic', sans-serif;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #e31f25;
+}
+
+.close {
+  font-size: 30px;
+  cursor: pointer !important;
+  color: #888;
+}
+
+.close:hover {
+  color: #e31f25;
+}
+
+.modal-body {
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #333;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.item-price {
+  color: #e31f25;
+  font-size: 16px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  background-color: #e31f25;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.qty-btn:hover {
+  background-color: #c41e24;
+}
+
+.remove-btn {
+  background-color: #666;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.remove-btn:hover {
+  background-color: #e31f25;
+}
+
+.cart-total {
+  text-align: right;
+  padding: 20px 0;
+  font-size: 20px;
+  border-top: 1px solid #333;
+  color: #e31f25;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  border-top: 1px solid #333;
+}
+
+.modal-footer button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Exhotic', sans-serif;
+}
+
+#clear-cart {
+  background-color: #666;
+  color: white;
+}
+
+#clear-cart:hover {
+  background-color: #555;
+}
+
+#checkout {
+  background-color: #e31f25;
+  color: white;
+}
+
+#checkout:hover {
+  background-color: #c41e24;
+}
+    
+  </style>
+
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="images/arcadia.png" alt="site-logo">
+  </div>
+  <div class="navbar">
+    <ul class="list">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Store</a></li>
+      <li><a href="#">Order</a></li>
+    </ul>
+  </div>
+  <div class="cell"><a href="tel:+227 90 XX XX XX">+227 90 XX XX XX</a>
+</div> 
+  <div class="shopping-cart">
+    <div class="icon" onclick="showCartModal()">
+      <img src="images/shopping-cart-96.png" alt="shopping-cart" style="width: 27px;">
+    </div>
+    <span class="art-number">0</span>
+    <p>Items</p>
+    <span class="art-number">0.00$</span>
+  </div>
+</header>
+
+<section class="main">
+  <div class="content-container">
+    <div class="text-section">
+      <h1>Welcome to <span class="red-text arcadia">Arcadia</span></h1>
+      <p>Thousands of games. One platform. Your adventure starts here.</p>
+      <button>Découvrir</button>
+    </div>
+    <div class="image-section">
+      <img class="hero" src="images/backg.webp" alt="hero">
+    </div>
+  </div>
+</section>
+
+<section class="about-us">
+  <h1>About <span class="red-text">Us</span></h1>
+  <p>Arcadia is your ultimate platform for buying and discovering games.
+  From the latest blockbusters to hidden indie gems, we bring thousands of titles together in one place.
+  Our mission is simple: make gaming easy, fun, and accessible for everyone.</p>
+</section>
+
+<section class="store">
+  <h1>Our <span class="red-text">Store</span></h1>
+  <p>Find the best video games at great prices. Play more, spend less!</p>
+</section>
+
+<section class="products-grid">
+  <div class="game-card">
+    <div class="card-image card-1"></div>
+    <div class="card-content">
+      <h3 class="game-title">Cyberpunk 2077</h3>
+      <p class="game-genre">Action • RPG</p>
+      <div class="card-footer">
+        <span class="game-price">59.99$</span>
+        <button class="add-to-cart" onclick="addToCart('1')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-2"></div>
+    <div class="card-content">
+      <h3 class="game-title">The Witcher 3</h3>
+      <p class="game-genre">RPG • Aventure</p>
+      <div class="card-footer">
+        <span class="game-price">69.99$</span>
+        <button class="add-to-cart" onclick="addToCart('2')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-3"></div>
+    <div class="card-content">
+      <h3 class="game-title">FC 25</h3>
+      <p class="game-genre">Sport • Simulation</p>
+      <div class="card-footer">
+        <span class="game-price">69.99$</span>
+        <button class="add-to-cart" onclick="addToCart('3')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-4"></div>
+    <div class="card-content">
+      <h3 class="game-title">Minecraft</h3>
+      <p class="game-genre">Bac à sable • Créatif</p>
+      <div class="card-footer">
+        <span class="game-price">29.99$</span>
+        <button class="add-to-cart" onclick="addToCart('4')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-5"></div>
+    <div class="card-content">
+      <h3 class="game-title">Call of Duty MW3</h3>
+      <p class="game-genre">FPS • Action</p>
+      <div class="card-footer">
+        <span class="game-price">69.99$</span>
+        <button class="add-to-cart" onclick="addToCart('5')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-6"></div>
+    <div class="card-content">
+      <h3 class="game-title">Hollow Knight</h3>
+      <p class="game-genre">Simulation • Indie</p>
+      <div class="card-footer">
+        <span class="game-price">7.49$</span>
+        <button class="add-to-cart" onclick="addToCart('6')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-7"></div>
+    <div class="card-content">
+      <h3 class="game-title">Grand Theft Auto V</h3>
+      <p class="game-genre">Action • Monde ouvert</p>
+      <div class="card-footer">
+        <span class="game-price">19.99$</span>
+        <button class="add-to-cart" onclick="addToCart('7')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-8"></div>
+    <div class="card-content">
+      <h3 class="game-title">Among Us</h3>
+      <p class="game-genre">Multijoueur • Party</p>
+      <div class="card-footer">
+        <span class="game-price">2.99$</span>
+        <button class="add-to-cart" onclick="addToCart('8')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="card-image card-9"></div>
+    <div class="card-content">
+      <h3 class="game-title">Red Dead Redemption 2</h3>
+      <p class="game-genre">Action • Western</p>
+      <div class="card-footer">
+        <span class="game-price">19.99$</span>
+        <button class="add-to-cart" onclick="addToCart('9')">Ajouter</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const products = [
+    { id:'1',
+      name: 'Cyberpunk 2077',
+      price: 59.99,
+      genre: 'Action • RPG',
+      image: 'images/cyberpunk.jpg'
+    },
+    { id:'2',
+      name: 'The Witcher 3',
+      price: 69.99,
+      genre: 'RPG • Aventure',
+      image: 'images/witcher3.jpg'
+    },
+    { id:'3',
+      name: 'FC 25',
+      price: 69.99,
+      genre: 'Sport • Simulation',
+      image: 'images/Fc25.webp'
+    },
+    { id:'4',
+      name: 'Minecraft',
+      price: 29.99,
+      genre: '“Sandbox • Creative',
+      image: 'images/minecraft.jpg'
+    },
+    { id:'5',
+      name: 'Call of Duty MW3',
+      price: 69.99,
+      genre: 'FPS • Action',
+      image: 'images/cod-mw3.jpg'
+    },
+    { id:'6',
+      name: 'Hollow Knight',
+      price: 7.49,
+      genre: 'Simulation • Indie',
+      image: 'images/hollow-knight.jpg'
+    },
+    { id:'7',
+      name: 'Grand Theft Auto V',
+      price: 19.99,
+      genre: 'Action • Open World',
+      image: 'images/gtav.jpg'
+    },
+    { id:'8',
+      name: 'Among Us',
+      price: 2.99,
+      genre: 'Multiplayer • Party',
+      image: 'images/among-us.jpg'
+    },
+    { id:'9',
+      name: 'Red Dead Redemption 2',
+      price: 19.99,
+      genre: 'Action • Western',
+      image: 'images/rdr2.jpg'
+    }]
+
+
+    let cart = [];
+
+    function findProduct(id){
+      return products.find(product => product.id === id);
+    }
+
+
+    function addToCart(productId){
+      let found = findProduct(productId)
+      let existingItem = cart.find(item => item.id === found.id)
+      
+      if (existingItem) {
+        existingItem.quantity++
+      } else {
+        cart.push({...found, quantity: 1})
+    }
+    updateCartDisplay();
+    }
+    function getTotalItems(){
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) {
+        total += cart[i].quantity;
+      }
+      return total;
+  }
+
+    function getTotalPrice(){
+  let total = 0;
+  for (const item of cart) {
+    let s = item.price * item.quantity;
+    total = total + s;
+  }
+  return total.toFixed(2);
+}
+  function updateCartDisplay(){
+    let artNumbers = document.querySelectorAll(".art-number");
+
+    artNumbers[0].textContent = getTotalItems();
+    artNumbers[1].textContent = getTotalPrice() + "$"
+  }
+
+  
+  function showCartModal() {
+  let cartModal = document.getElementById('cart-modal');
+  cartModal.style.display = 'block';
+  displayCartItems();
+
+  }
+  function hideCartModal(){
+    let cartModal = document.getElementById('cart-modal')
+    cartModal.style.display = 'none'
+  }
+  function displayCartItems() {
+  
+  let cartItemsContainer = document.getElementById('cart-items');
+  
+  
+  cartItemsContainer.innerHTML = '';
+  
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<p>Votre panier est vide</p>';
+    return;
+  }
+  
+  
+  for (let item of cart) {
+    let itemHTML = `
+      <div class="cart-item">
+        <div class="item-info">
+          <div class="item-name">${item.name}</div>
+          <div class="item-price">${item.price}€</div>
+        </div>
+        <div class="quantity-controls">
+          <!-- Boutons à ajouter ici -->
+        </div>
+      </div>
+    `;
+        cartItemsContainer.innerHTML += itemHTML;
+  }
+}
+  function displayCartItems() {
+ let cartItemsContainer = document.getElementById('cart-items');
+ cartItemsContainer.innerHTML = '';
+ 
+ if (cart.length === 0) {
+   cartItemsContainer.innerHTML = '<p>Votre panier est vide</p>';
+   document.getElementById('cart-total-price').textContent = '0.00€';
+   return;
+ }
+ 
+ for (let item of cart) {
+   let itemHTML = `
+     <div class="cart-item">
+       <div class="item-info">
+         <div class="item-name">${item.name}</div>
+         <div class="item-price">${item.price}€</div>
+       </div>
+       <div class="quantity-controls">
+         <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
+         <span>${item.quantity}</span>
+         <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+         <button class="remove-btn" onclick="removeFromCart('${item.id}')">×</button>
+       </div>
+     </div>
+   `;
+   cartItemsContainer.innerHTML += itemHTML;
+ }
+ 
+ document.getElementById('cart-total-price').textContent = getTotalPrice() + '€';
+}
+
+function updateQuantity(productId, change) {
+ let item = cart.find(item => item.id === productId);
+ if (item) {
+   item.quantity += change;
+   if (item.quantity <= 0) {
+     cart = cart.filter(item => item.id !== productId);
+   }
+   displayCartItems();
+   updateCartDisplay();
+ }
+}
+
+function removeFromCart(productId) {
+ cart = cart.filter(item => item.id !== productId);
+ displayCartItems();
+ updateCartDisplay();
+}
+
+function clearCart() {
+ cart = [];
+ displayCartItems();
+ updateCartDisplay();
+}
+
+
+
+
+</script>
+  <!-- Modal du panier -->
+<div id="cart-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Mon Panier</h2>
+<span class="close" onclick="hideCartModal()">&times;</span>    </div>
+    <div class="modal-body">
+      <div id="cart-items">
+        <!-- Les produits s'afficheront ici -->
+      </div>
+      <div class="cart-total">
+        <strong>Total: <span id="cart-total-price">0.00€</span></strong>
+      </div>
+    </div>
+    <div class="modal-footer">
+<button id="clear-cart" onclick="clearCart()">Vider le panier</button>      <button id="checkout">Commander</button>
+    </div>
+  </div>
+</div>
+  
+</body>
+</html>
