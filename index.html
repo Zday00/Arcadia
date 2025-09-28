@@ -30,15 +30,22 @@
       background-color: #e31f25;
       display: flex;
       align-items: center;
+      justify-content: space-between;  
+      padding: 0 20px;
+      /* flex-wrap: wrap; */
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;  
     }
 
     .logo img {
       width: 90px;
     }
 
-    .navbar {
-      margin-left: 300px;
-    }
+    
 
     .list {
       display: flex;
@@ -57,12 +64,10 @@
       text-decoration: underline;
     }
 
-    .cell {
-      margin-left: 150px;
-    }
+   
 
     .icon {
-      padding-left: 150px;
+
       cursor: pointer;
     }
 
@@ -307,12 +312,30 @@
         margin-left: 50px;
       }
 
-      .cell {
-        margin-left: 50px;
-      }
+      
 
       .icon {
         padding-left: 50px;
+      }
+
+      .art-number{
+        display: none;
+      }
+
+      .shopping-cart p {
+        display: none;
+      }
+
+      .image-section{
+        display: none;
+      }
+
+      .list {
+        display: none; /* cache les liens */
+      }
+      .hamburger {
+        display: block; /* icône visible sur mobile */
+        cursor: pointer;
       }
     }
     .modal {
@@ -485,15 +508,15 @@
       <li><a href="#">Order</a></li>
     </ul>
   </div>
-  <div class="cell"><a href="tel:+227 90 XX XX XX">+227 90 XX XX XX</a>
-</div> 
-  <div class="shopping-cart">
-    <div class="icon" onclick="showCartModal()">
-      <img src="images/shopping-cart-96.png" alt="shopping-cart" style="width: 27px;">
+  <div class="header-right">
+    <div class="shopping-cart">
+      <div class="icon" onclick="showCartModal()">
+        <img src="images/shopping-cart-96.png" alt="shopping-cart" style="width: 27px;">
+      </div>
+      <span class="art-number">0</span>
+      <p>Items</p>
+      <span class="art-number">0.00$</span>
     </div>
-    <span class="art-number">0</span>
-    <p>Items</p>
-    <span class="art-number">0.00$</span>
   </div>
 </header>
 
